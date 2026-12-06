@@ -1,19 +1,39 @@
-# vip
+# Secret Menu VIP - LLM Context
 
-**Org:** secretmenusf  ·  **Ecosystem:** work  ·  **Path:** `/Users/a/work/secretmenusf/vip`
-**Origin:** git@github.com:secretmenusf/vip.git
+> Private VIP culinary membership & weekly chef-crafted organic meals in the San Francisco Bay Area.
 
-## Discovery
+**Live Site**: https://secretmenu.vip
+**Hosting**: 100% Native Hanzo Cloud Sites Plane (`s3://hanzo-sites/secretmenusf/vip` via Hanzo Edge)
 
-This file (`CLAUDE.md`) is the canonical agent-facing readme; `LLM.md` is a symlink to it. Update either name and both stay in sync.
+## Tech Stack (100% Native Hanzo Backend & Hosting)
 
-## Where to look first
+| Layer | Technology |
+|-------|------------|
+| Frontend | React 18 + TypeScript + Vite |
+| Styling | Tailwind CSS + shadcn/ui (Radix) |
+| State | React Context + TanStack Query + Zustand |
+| Backend / DB / Auth / Storage / Realtime | **Hanzo Base** (`https://secretmenusf.hanzo.app/v1/base/*`) + **Hanzo IAM OAuth2** |
+| AI Chat | **Hanzo API** (`https://api.hanzo.ai/v1/chat/completions`) |
+| Analytics | **Hanzo Analytics / Hanzo Insights** (zero third-party ad trackers) |
+| Support Tickets | **Hanzo Base** (`sm_support_tickets` collection) |
+| Payments | Stripe (subscriptions) + Square + Crypto (wagmi/viem) |
+| 3D | Three.js + React Three Fiber |
+| Hosting & Deploy | **Hanzo Sites Plane** (`hanzo.yml` + `hanzoai/ci/v2/bin/site`) |
 
-- `README.md` — human-facing overview (if present)
-- `package.json` / `Cargo.toml` / `pyproject.toml` / `go.mod` — language & deps
-- `.github/workflows/` — CI surface
-- `docs/` — extended docs (if present)
+## Environment Variables
 
-## Sibling repos
+```env
+VITE_HANZO_BASE_URL=https://secretmenusf.hanzo.app
+VITE_SITE_VARIANT=vip
+VITE_STRIPE_PUBLISHABLE_KEY=
+VITE_HANZO_INSIGHTS_URL=
+```
 
-See the org-level `LLM.md` at `/Users/a/work/secretmenusf/LLM.md` for the full inventory of sibling repos and inter-repo dependencies.
+## Commands
+
+```bash
+bun install        # Install dependencies
+bun run dev        # Start dev server (port 5173)
+bun run lint       # Lint TypeScript/React
+bun run build      # Build for production
+```
