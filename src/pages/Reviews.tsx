@@ -7,7 +7,7 @@ import { reviews } from '@/data/reviews';
 import { Button } from '@/components/ui/button';
 import { ShareButton } from '@/components/ShareButton';
 import { TestimonialModal } from '@/components/TestimonialModal';
-import { supabase } from '@/integrations/supabase/client';
+import { hanzoBase } from '@/integrations/hanzo-base/client';
 import { useToast } from '@/hooks/use-toast';
 import { SEOHead, pageSEO, schemas } from '@/components/seo/SEOHead';
 
@@ -56,7 +56,7 @@ const Reviews = () => {
 
     const loadApprovedTestimonials = async () => {
       setIsLoadingTestimonials(true);
-      const { data, error } = await supabase
+      const { data, error } = await hanzoBase
         .from('testimonial_submissions')
         .select('id,name,rating,text,video_url,image_urls,social_platform,social_handle,social_url,created_at')
         .eq('status', 'approved')
