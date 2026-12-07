@@ -5,8 +5,14 @@ interface SEOHeadProps {
   description?: string;
   keywords?: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   url?: string;
   type?: 'website' | 'article' | 'product';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
   noindex?: boolean;
   schema?: object;
 }
@@ -15,7 +21,7 @@ const defaultMeta = {
   title: 'SF Secret Menu | Premium Organic Meal Delivery in San Francisco',
   description: 'Chef-crafted organic meals delivered fresh daily. 98% organic, locally-sourced ingredients. Healing food as medicine. Bay Area\'s premier private chef experience.',
   keywords: 'meal delivery san francisco, organic meal delivery, private chef sf, healthy meal prep, luxury meal service, bay area food delivery, farm to table delivery',
-  image: 'https://secretmenusf.com/og-image.png',
+  image: 'https://secretmenusf.com/og-weekly.png',
   url: 'https://secretmenusf.com',
 };
 
@@ -33,12 +39,12 @@ export const pageSEO: Record<string, SEOHeadProps> = {
   },
   order: {
     title: 'Order Meals | SF Secret Menu',
-    description: 'Start your culinary journey. Subscribe from $29/mo to access Chef Antje\'s secret weekly menus. Chef-prepared organic meals with Chef AI included. SF Bay Area delivery.',
+    description: 'Subscribe from $29/mo to access Chef Antje\'s weekly menus with SF delivery. Plus $79/mo includes meal credits. Chef-prepared organic meals with universal credits.',
     keywords: 'order meals san francisco, meal subscription sf, organic meal plan, healthy food delivery, weekly meal delivery',
   },
   pricing: {
     title: 'Membership & Pricing | SF Secret Menu',
-    description: 'Join the Secret Menu. Access $29/mo (menu + ordering + Chef AI), Plus $79/mo (meal credit included), Solo Dev $399/mo (power user), Hacker House $999/mo (teams). SF Bay Area delivery. Cancel anytime.',
+    description: 'Subscribe from $29/mo for full menu access and SF delivery. Plus $79/mo includes a meal + delivery. Solo Dev $399/mo for power users. Hacker House $999/mo for teams. Cancel anytime.',
     keywords: 'meal plan pricing, organic meal subscription cost, private chef pricing, weekly meal delivery cost',
   },
   compare: {
@@ -87,8 +93,14 @@ export function SEOHead({
   description,
   keywords,
   image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
   url,
   type = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
   noindex = false,
   schema,
 }: SEOHeadProps) {
@@ -105,7 +117,12 @@ export function SEOHead({
       <meta name="title" content={seoTitle} />
       <meta name="description" content={seoDescription} />
       <meta name="keywords" content={seoKeywords} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      {author && <meta name="author" content={author} />}
+      {noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+      )}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
@@ -113,6 +130,18 @@ export function SEOHead({
       <meta property="og:title" content={seoTitle} />
       <meta property="og:description" content={seoDescription} />
       <meta property="og:image" content={seoImage} />
+      {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+      {imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+      {imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+      {type === 'article' && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )}
+      {type === 'article' && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )}
+      {type === 'article' && author && (
+        <meta property="article:author" content={author} />
+      )}
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -120,6 +149,7 @@ export function SEOHead({
       <meta name="twitter:title" content={seoTitle} />
       <meta name="twitter:description" content={seoDescription} />
       <meta name="twitter:image" content={seoImage} />
+      {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
 
       {/* Canonical */}
       <link rel="canonical" href={seoUrl} />

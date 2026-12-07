@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -47,6 +47,9 @@ const spaRoutes = [
 
 for (const route of spaRoutes) {
   const dir = join(distDir, route);
+  const target = join(dir, 'index.html');
   mkdirSync(dir, { recursive: true });
-  copyFileSync(indexHtml, join(dir, 'index.html'));
+  if (!existsSync(target)) {
+    copyFileSync(indexHtml, target);
+  }
 }
